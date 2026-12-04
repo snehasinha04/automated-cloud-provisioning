@@ -1,0 +1,51 @@
+
+---
+- name: Configure and deploy cloud application
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    config_file: "../python/infrastructure_config.json"
+    report_file: "../ansible/deployment_report.txt"
+    app_source: "../app/index.html"
+    deploy_dir: "../deployment"
+
+  tasks:
+    - name: Read infrastructure configuration
+      ansible.builtin.set_fact:
+        infrastructure: "{{ lookup('ansible.builtin.file', config_file) | from_json }}"
+
+    - name: Generate deployment report
+      ansible.builtin.copy:
+        dest: "{{ report_file }}"
+        content: |
+          AUTOMATED CLOUD PROVISIONING REPORT
+          ===================================
+
+          VPC ID: {{ infrastructure.vpc_id }}
+          Subnet ID: {{ infrastructure.subnet_id }}
+          Security Group ID: {{ infrastructure.security_group_id }}
+          EC2 Instance ID: {{ infrastructure.instance_id }}
+          EC2 Instance State: {{ infrastructure.instance_state }}
+
+          Configuration Status: Successful
+
+    - name: Create application deployment directory
+      ansible.builtin.file:
+        path: "{{ deploy_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Deploy HTML application
+      ansible.builtin.copy:
+        src: "{{ app_source }}"
+        dest: "{{ deploy_dir }}/index.html"
+        mode: "0644"
+
+    - name: Display deployment status
+      ansible.builtin.debug:
+        msg:
+          - "Infrastructure configuration completed!"
+          - "EC2 Instance: {{ infrastructure.instance_id }}"
+          - "Application deployed to: {{ deploy_dir }}/index.html"

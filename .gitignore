@@ -1,0 +1,38 @@
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Keep Terraform dependency lock file
+!.terraform.lock.hcl
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Generated configuration files
+python/infrastructure_config.json
+ansible/deployment_report.txt
+deployment/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# LocalStack
+.localstack/
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
