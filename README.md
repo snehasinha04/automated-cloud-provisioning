@@ -3,7 +3,7 @@
 <p align="center">
   <img src="screenshots/application-preview.png"
        alt="Automated Cloud Provisioning Application"
-       width="800">
+       width="700">
 </p>
 
 An infrastructure automation project using **Terraform, AWS-compatible LocalStack, Python, and Ansible** to provision and manage simulated cloud infrastructure.
